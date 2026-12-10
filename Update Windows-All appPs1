@@ -1,0 +1,2 @@
+Install-Module PSWindowsUpdate -Force      # one-time; answer Y to any NuGet/repo prompt
+Install-WindowsUpdate -AcceptAll -IgnoreReboot   # installs everything, won't reboot
