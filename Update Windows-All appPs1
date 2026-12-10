@@ -1,12 +1,7 @@
-Install-Module PSWindowsUpdate -Force      # one-time; answer Y to any NuGet/repo prompt
-Install-WindowsUpdate -AcceptAll -IgnoreReboot   # installs everything, won't reboot
+# Windows updates (pick ONE reboot option)
+Install-Module PSWindowsUpdate -Force
+Install-WindowsUpdate -AcceptAll -IgnoreReboot     # no restart
+# Install-WindowsUpdate -AcceptAll -AutoReboot     # restarts when done
 
-
-
-
-#Apps (winget): Open an elevated PowerShell window and run winget
-
-upgrade --all --accept-source-agreements --accept-package-agreements. ⁠ Add --silent to suppress installer UI
-
-
-Install-Module -Name PSWindowsUpdate, then Install-WindowsUpdate -AcceptAll -AutoReboot
+# App updates
+winget upgrade --all --silent --accept-source-agreements --accept-package-agreements
