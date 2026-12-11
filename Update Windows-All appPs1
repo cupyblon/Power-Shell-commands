@@ -5,3 +5,25 @@ Install-WindowsUpdate -AcceptAll -IgnoreReboot     # no restart
 
 # App updates
 winget upgrade --all --silent --accept-source-agreements --accept-package-agreements
+
+
+# Run in an elevated PowerShell (not the 32-bit one — check with: [Environment]::Is64BitProcess, should be True)
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force
+Install-Module PSWindowsUpdate -Force -Scope CurrentUser
+Import-Module PSWindowsUpdate -Force
+Get-Command -Module PSWindowsUpdate   # confirm it loaded before running Install-WindowsUpdate
+
+
+# winget ships inside "App Installer" — check if it's present but unregistered
+Get-AppxPackage -Name Microsoft.DesktopAppInstaller
+
+# If that returns nothing, install/update it from the Microsoft Store package directly:
+Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe
+
+# If Get-AppxPackage DID return a result but winget still isn't found, re-register it:
+Get-AppxPackage Microsoft.DesktopAppInstaller | Foreach-Object {Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"}
+
+
+
+Get-WindowsUpdate -AcceptAll -Install -IgnoreReboot -Verbose
