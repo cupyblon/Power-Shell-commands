@@ -6,7 +6,7 @@ Install-WindowsUpdate -AcceptAll -IgnoreReboot     # no restart
 # App updates
 winget upgrade --all --silent --accept-source-agreements --accept-package-agreements
 
-
+#This worked for Backstage login part #1( run part 2 next)
 # Run in an elevated PowerShell (not the 32-bit one — check with: [Environment]::Is64BitProcess, should be True)
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
 Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force
@@ -25,5 +25,5 @@ Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller
 Get-AppxPackage Microsoft.DesktopAppInstaller | Foreach-Object {Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml"}
 
 
-
+#Ran this part #2
 Get-WindowsUpdate -AcceptAll -Install -IgnoreReboot -Verbose
